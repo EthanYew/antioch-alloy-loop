@@ -1,0 +1,26 @@
+# Copy to antioch.yaml (gitignored) and run `uv run antioch init` or fill in id/organization_id.
+# Format follows Antioch's public starters (schema_version 6, antioch-sim 0.5.748).
+schema_version: 6
+id: antioch-alloy-loop-REPLACE-WITH-UNIQUE-ID
+name: antioch-alloy-loop
+organization_id: REPLACE-WITH-YOUR-ORG-ID   # Console → your organization
+scenario_paths: [sim]
+services:
+  sim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    resources:
+      gpu: rtx-pro-6000
+    sync:
+      # The scenario imports antioch_alloy (the MCAP bridge), so both folders go to the session.
+      - source: antioch_alloy
+        target: /workspace/project/antioch_alloy
+      - source: sim
+        target: /workspace/project/sim
+suites:
+  pick_sweep:
+    description: Every friction × mass case of pick_cube with default controller settings
+    select:
+      - tags: [pick]
+        all_cases: true

@@ -1,0 +1,31 @@
+[project]
+name = "antioch-alloy-loop"
+version = "0.1.0"
+description = "Run robot simulations on Antioch, find failures with Alloy, fix, run again"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"  # both antioch-sim and alloy-sdk require 3.12
+dependencies = ["mcap>=1.2,<2", "numpy>=1.26"]
+
+[project.optional-dependencies]
+# Antioch's SDK + CLI. Same pin as Antioch's public hackathon starter (validated 2026-11-29).
+antioch = ["antioch-sim==0.5.748"]
+alloy = ["alloy-sdk>=0.1.5,<0.2"]
+plot = ["matplotlib>=3.8"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1", "pillow>=10"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["antioch_alloy"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

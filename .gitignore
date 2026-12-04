@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+outputs/
+.antioch/
+antioch.yaml
+.env
+.env.*
+!.env.example
+.codex/
+.claude/
+.mcp.json
+*.mcap
+*.rrd
